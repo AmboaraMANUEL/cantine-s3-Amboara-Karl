@@ -82,7 +82,10 @@ Flight::route('POST /reserver', function () {
     if (!Disponibilite::delaiSuffisant($jour, $debut)) {
         return $afficher('Le premier jour doit être au moins 2 jours après la date du jour.', 'erreur');
     }
-
+    // B1 ajout
+    if (!Disponibilite::clientLibre($pdo, $client, $debut, $fin)) {
+        return $afficher('B1 : ce client a déjà une réservation confirmée qui chevauche cette période.', 'erreur');
+    }
     // R4
     if (!Disponibilite::placesDisponibles($pdo, $debut, $fin, $couverts)) {
         return $afficher('Capacité de 120 couverts dépassée sur au moins un jour.', 'erreur');

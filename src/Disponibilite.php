@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App;
@@ -36,6 +37,26 @@ class Disponibilite
                 return false;
             }
             $jour = $jour->modify('+1 day');
+        }
+        return true;
+    }
+    // B1
+    public static function clientLibre(PDO $pdo, string $client, string $dateDebut, string $dateFin): bool
+    {
+        // Réservations confirmées dont la période a au moins un jour en commun
+        $stmt = $pdo->prepare(
+            "SELECT client
+         FROM reservations
+         WHERE statut = 'confirmee' AND date_debut <= ? AND date_fin >= ?"
+        );
+        $stmt->execute([$dateFin, $dateDebut]);
+
+        // Comparaison faite en PHP : LOWER() de SQLite ne gère pas les accents (« É » ≠ « é »)
+        $nom = mb_strtolower(trim($client));
+        foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $autre) {
+            if (mb_strtolower(trim((string) $autre)) === $nom) {
+                return false;
+            }
         }
         return true;
     }

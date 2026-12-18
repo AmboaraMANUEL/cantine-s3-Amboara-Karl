@@ -14,7 +14,7 @@ Une ligne par demande.
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | 1 |2026-12-18 : 15:54|Gemini |resoudre une erreur de serveur |garder un manque de compser pas bien installer |ça marche maintenant| pas besoin de commit|
-| 2 | | | | | | |
+| 2 |2026-12-18 16:58 |Claude|les fonctions pour l'exo bonus|on a garder| | |
 
 ## Bilan personnel
 
