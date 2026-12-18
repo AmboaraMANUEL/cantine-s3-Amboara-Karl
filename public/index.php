@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Disponibilite;
 use App\Validation;
+use App\Tarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -87,8 +88,21 @@ Flight::route('POST /reserver', function () {
         return $afficher('Capacité de 120 couverts dépassée sur au moins un jour.', 'erreur');
     }
 
+    // R5-R7 : calcul du montant
+    $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = ?');
+    $stmt->execute([$menu]);
+    $prix    = (int) $stmt->fetchColumn();
+    $nbJours = Validation::nbJours($debut, $fin);
+    $ecart   = (int) (new DateTimeImmutable($jour))->diff(new DateTimeImmutable($debut))->days;
+    $montant = Tarif::calculerMontant($prix, $couverts, $nbJours, $ecart);
 
-    Flight::redirect('/');
+    $stmt = $pdo->prepare(
+        "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+     VALUES (?, ?, ?, ?, ?, ?, 'confirmee', ?)"
+    );
+    $stmt->execute([$client, $menu, $couverts, $debut, $fin, $montant, $jour]);
+
+    return $afficher("Réservation enregistrée. Montant : $montant Ar.", 'succes');
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).

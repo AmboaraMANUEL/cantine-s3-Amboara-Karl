@@ -1,36 +1,41 @@
 <?php
+declare(strict_types=1);
 
-namespace App; 
+namespace App;
 
-use DateTime;
+use DateTimeImmutable;
 use PDO;
 
-class Disponibilite{
+class Disponibilite
+{
     // R3
-    public static function delaiSuffisant(string $dateJour,string $dateDebut) : bool{  
-        $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($dateDebut))->format('%r%a');
-        return $ecart >=2;
+    public static function delaiSuffisant(string $dateJour, string $dateDebut): bool
+    {
+        $ecart = (int) (new DateTimeImmutable($dateJour))
+            ->diff(new DateTimeImmutable($dateDebut))
+            ->format('%r%a');
+        return $ecart >= 2;
     }
 
-    //R4
-    public static function placesDisponibles(PDO $pdo,string $dateDebut,string $dateFin,int $couvert) : bool{
-        $jour = new DateTime($dateDebut);
-        $dernier = new DateTime($dateFin);
+    // R4
+    public static function placesDisponibles(PDO $pdo, string $dateDebut, string $dateFin, int $couverts): bool
+    {
+        $stmt = $pdo->prepare(
+            "SELECT COALESCE(SUM(couverts), 0)
+             FROM reservations
+             WHERE statut = 'confirmee' AND date_debut <= ? AND date_fin >= ?"
+        );
 
-        while($jour <= $dernier){
-            $date = new DateTime($dateFin);
-            $stmt = $pdo->prepare("
-                SELECT COALESCE(SUM(couverts,0)
-                FROM reservations 
-                WHERE status = 'confirmee' AND date_debut <= ? AND date_fin >= ? 
-            ");
-            $stmt->execute([$date,$date]);
-            $dateReserves = (int) $stmt->fetchColumn();
+        $jour    = new DateTimeImmutable($dateDebut);
+        $dernier = new DateTimeImmutable($dateFin);
 
-            if(($dateReserves + $couvert) > 120){
+        while ($jour <= $dernier) {
+            $date = $jour->format('Y-m-d');
+            $stmt->execute([$date, $date]);
+            if (((int) $stmt->fetchColumn()) + $couverts > 120) {
                 return false;
             }
-            $jour->modify('+1 day');
+            $jour = $jour->modify('+1 day');
         }
         return true;
     }

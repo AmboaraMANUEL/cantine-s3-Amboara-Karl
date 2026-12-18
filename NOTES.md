@@ -88,9 +88,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. Parce que le client pourrait changer les champs en inspectant la page qui pourrait corrompre la base
 2. 
-3. 
+3. Si une saisie casse plusieurs règles en même temps, l'ordre fixe garantit que tout le monde voit le même premier refus au lieu d'un message différent selon le code ou la personne qui teste. ex :Client « Rakoto », menu classique, 51 couverts, du 2026-03-03 au 2026-03-03, avec la date du jour 2026-03-02.
+
+51 couverts dépasse la limite de 50, donc R1 est violée.
+Le début est demain, soit 1 jour après la date du jour, donc R3 est violée aussi (il faut au moins 2 jours).  R1 et R3 sont violées en même temps, mais comme l'ordre est R1 puis R3, seul le refus R1 s'affiche.
 
 ### Niveau 2
 

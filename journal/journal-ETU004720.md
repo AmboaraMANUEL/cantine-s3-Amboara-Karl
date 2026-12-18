@@ -14,7 +14,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-|2026-12-18 15:26 | T2 : R3 et R4 : délai et disponibilité et T5 : R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | daff90f | | |
+|2026-12-18 15:26 | T2 : R3 et R4 : délai et disponibilité et T5 : R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | daff90f |N1-18 ->  N1-24|ça passe avec quelques modifications|
 | | | | | |
 | | | | | |
 
