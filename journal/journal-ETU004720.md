@@ -16,6 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 |2026-12-18 15:26 | T2 : R3 et R4 : délai et disponibilité et T5 : R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | daff90f |N1-18 ->  N1-24|ça passe avec quelques modifications|
 |2026-12-18 15:26 | T2 : R3 et R4 : délai et disponibilité et T5 : R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | daff90f |N1-18 ->  N1-24|ça passe avec quelques modifications relecture par Moi A|
+|2026-12-18 16:36 | T5 : R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | 464e627f |N2-1 ->  N2-9|ça passe avec quelques modifications|
 | | | | | |
 | | | | | |
 

@@ -15,8 +15,8 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 |2026-12-18|T1:Route POST /reserver : lecture du formulaire, enregistrement avec montant 0, message de résultats|bc8d7f8|TOUT PASSE|tout passe|
-|2026-12-18 15:44|T2:  R1 et R2 : validation des saisies et des dates |4808df6| | |
-|2026-12-18 16:25|T4|00438e9 |toutes | |
+|2026-12-18 15:44|T2:  R1 et R2 : validation des saisies et des dates |4808df6| N1-1 -> N1-17 | Relecture par moi B , aucune modification fait juste quelques remarque fait |
+|2026-12-18 16:25|T4|00438e9 |toutes | Relecture par moi B |
 |2026-12-18 16:32|T6: route POST / annuler/@id|2f7c2ce|N2-10 -> N2-19|Relecture par B|
 
 ## Difficultés rencontrées
