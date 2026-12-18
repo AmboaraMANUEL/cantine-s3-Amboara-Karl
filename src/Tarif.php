@@ -3,7 +3,7 @@
 namespace App;
 
 class Tarif{
-    public static function calculerMontant(int $prixCouvert,int $couverts , int $nbJour,int $ecart) : int{
+    public static function calculerMontant(int $prixCouvert,int $couverts , int $nbJours,int $ecart) : int{
         $repas = $couverts * $nbJours;
         $montant = $repas * $prixCouvert;
         // R5

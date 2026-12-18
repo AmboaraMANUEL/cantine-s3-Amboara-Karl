@@ -1,6 +1,6 @@
 <?php
 
-namespace src;
+namespace App; 
 
 use DateTime;
 use PDO;
@@ -8,7 +8,7 @@ use PDO;
 class Disponibilite{
 
     public static function delaiSuffisant(string $dateJour,string $dateDebut) : bool{  
-        $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($sdateDebut))->format('%r%a');
+        $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($dateDebut))->format('%r%a');
         return $ecart >=2;
     }
 
