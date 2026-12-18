@@ -4,7 +4,7 @@ namespace App;
 
 class Tarif{
     public static function calculerMontant(int $prixCouvert,int $couverts , int $nbJour,int $ecart) : int{
-        $repas = $couverts * $nbJours;
+        $repas = $couverts * $nbJour;
         $montant = $repas * $prixCouvert;
         // R5
         if($ecart >= 2 && $ecart <= 4){

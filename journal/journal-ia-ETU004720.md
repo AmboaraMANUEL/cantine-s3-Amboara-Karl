@@ -4,8 +4,8 @@
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
 > Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
 
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
+- **Nom et prénom** : RAJERY karl Michaël Théodore
+- **Numéro d'étudiant** : ETU004720
 
 ## Usages de l'IA
 
@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 |  2026-12-18 15:12 | Deepseek | A quoi sert format('%r%a') | format('%r%a') renvoie le nombre total de jours entre deux dates, précédé d'un signe - si l'intervalle est négatif (donc $ecart vaut 8 dans ton exemple). vu dans NOTES.md | | daff90f |
 | 2 | | | | | | |
 
 ## Bilan personnel
