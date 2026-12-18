@@ -97,6 +97,7 @@ Le début est demain, soit 1 jour après la date du jour, donc R3 est violée au
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. En PHP, 0.1 + 0.2 == 0.3 donne false , peut être un probleme de float qui ne stoque pas exactement les nombres a la virgule de façon exacte.On garde donc l'argent en entiers (Ariary) pour éviter ces petites erreurs de calcul et garantir des montants toujours exacts.
+2. Garder la ligne en annulee permet de justifier les comptes de la cantine : on perd surtout le montant d'origine et le remboursement, ainsi que la date d'annulation (qui explique le pourcentage rendu).
+3. C'est mieux pour les testes car la date du jour est controlée .Les jeux d'essai donnent toujours le même résultat quel que soit le jour où l'on teste.
+On peut facilement simuler n'importe quel écart (veille, jour J, 2 jours, 7 jours, réservation déjà commencée comme N2-17, ou autre date comme N2-14) sans modifier l'horloge du système ni attendre le passage des jours.
