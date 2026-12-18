@@ -104,6 +104,58 @@ Flight::route('POST /reserver', function () {
 
     return $afficher("Réservation enregistrée. Montant : $montant Ar.", 'succes');
 });
+Flight::route('POST /annuler/@id', function ($id) {
+    $pdo  = Database::connexion();
+    $post = Flight::request()->data;
+    $jour = trim((string) ($post->date_jour ?? '2026-03-02'));
+
+    $afficher = function (string $message, string $type) use ($pdo, $jour) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message'      => $message,
+            'type'         => $type,
+            'saisie'       => [],
+            'dateJour'     => $jour,
+        ]);
+    };
+
+    if (!Validation::dateValide($jour)) {
+        return $afficher('R8 : la date du jour doit être au format AAAA-MM-JJ et exister.', 'erreur');
+    }
+
+    $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = ?');
+    $stmt->execute([$id]);
+    $resa = $stmt->fetch();
+
+    if ($resa === false) {
+        return $afficher('R8 : réservation inconnue.', 'erreur');
+    }
+    if ($resa['statut'] === 'annulee') {
+        return $afficher('R8 : cette réservation est déjà annulée.', 'erreur');
+    }
+
+    // Écart signé : négatif si la réservation a déjà commencé
+    $ecart = (int) (new DateTimeImmutable($jour))
+        ->diff(new DateTimeImmutable($resa['date_debut']))
+        ->format('%r%a');
+
+    if ($ecart < 0) {
+        return $afficher('R8 : la réservation a déjà commencé, annulation impossible.', 'erreur');
+    }
+
+    $pourcentage  = $ecart >= 7 ? 100 : ($ecart >= 3 ? 50 : 0);
+    $remboursement = intdiv((int) $resa['montant'] * $pourcentage, 100);
+
+    $stmt = $pdo->prepare(
+        "UPDATE reservations
+         SET statut = 'annulee', date_annulation = ?, remboursement = ?
+         WHERE id = ?"
+    );
+    $stmt->execute([$jour, $remboursement, $resa['id']]);
+
+    return $afficher("Réservation n° {$resa['id']} annulée. Remboursement : $remboursement Ar ($pourcentage %).", 'succes');
+});
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
