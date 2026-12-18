@@ -1,0 +1,27 @@
+# Journal de travail : ETU4755
+
+> Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
+
+- **Nom et prénom** : RANDRIANARISOA ANDRAIMPANIRY AMboara Manuel
+- **Numéro d'étudiant** : ETU4755
+- **Rôle dans le binôme** : A
+- **Dépôt** : https://github.com/AmboaraMANUEL/cantine-s3-Amboara-Karl
+- **Binôme** : RAJERY Karl (ETU4720)
+
+## Journal des tâches
+
+Une ligne par tâche (ou par correction importante).
+
+| Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
+|---|---|---|---|---|
+|2026-12-18|T1:Route POST /reserver : lecture du formulaire, enregistrement avec montant 0, message de résultats| | | |
+| | | | | |
+| | | | | |
+
+## Difficultés rencontrées
+
+(Un problème, la cause trouvée, la solution.)
+
+## Apprentissages
+
+(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)

@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
+| Étudiant A |RANDRIANARISOA ANDRIAMPANIRY Amboara Manuel  | ETU4755 |AmboaraMANUEL|
 | Étudiant B | | ETU | |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/AmboaraMANUEL/cantine-s3-Amboara-Karl 
 
 ---
 

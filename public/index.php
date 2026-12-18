@@ -21,6 +21,27 @@ Flight::route('GET /', function () {
         'dateJour' => '2026-03-02',
     ]);
 });
+Flight::route('POST /reserver', function () {
+    $pdo  = \App\Database::connexion();
+    $post = Flight::request()->data;
+
+    $stmt = $pdo->prepare(
+        "INSERT INTO reservations
+            (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+         VALUES
+            (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :jour)"
+    );
+    $stmt->execute([
+        ':client'   => trim((string) ($post->client ?? $post->nom ?? '')),
+        ':menu'     => (string) ($post->menu ?? ''),
+        ':couverts' => (int) ($post->couverts ?? 0),
+        ':debut'    => (string) ($post->date_debut ?? ''),
+        ':fin'      => (string) ($post->date_fin ?? ''),
+        ':jour'     => (string) ($post->date_jour ?? '2026-03-02'),
+    ]);
+
+    Flight::redirect('/');
+});
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
