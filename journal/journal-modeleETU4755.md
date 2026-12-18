@@ -18,6 +18,8 @@ Une ligne par tâche (ou par correction importante).
 |2026-12-18 15:44|T2:  R1 et R2 : validation des saisies et des dates |4808df6| N1-1 -> N1-17 | Relecture par moi B , aucune modification fait juste quelques remarque fait |
 |2026-12-18 16:25|T4|00438e9 |toutes | Relecture par moi B |
 |2026-12-18 16:32|T6: route POST / annuler/@id|2f7c2ce|N2-10 -> N2-19|Relecture par B|
+|2026-12-18 16:52|T7: verification |pas de commit|toutes les N2||
+|2026-12-18 16:54|T8: verification finale |||Remarque on a oublie l'etiquette|
 
 ## Difficultés rencontrées
 
