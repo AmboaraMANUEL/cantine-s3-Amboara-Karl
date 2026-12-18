@@ -89,7 +89,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ### Niveau 1
 
 1. Parce que le client pourrait changer les champs en inspectant la page qui pourrait corrompre la base
-2. 
+2.  Car dans la requetes SQL de R4 seul les reservations avec `status confirmee` sont les seuls a compter puisque si il compte on aurait un debordement car les reservations par jour sont que de 120 , Mme Hanta ne sortait pas quoi enlevé ou retenir : CAS N1-22 
 3. Si une saisie casse plusieurs règles en même temps, l'ordre fixe garantit que tout le monde voit le même premier refus au lieu d'un message différent selon le code ou la personne qui teste. ex :Client « Rakoto », menu classique, 51 couverts, du 2026-03-03 au 2026-03-03, avec la date du jour 2026-03-02.
 
 51 couverts dépasse la limite de 50, donc R1 est violée.
